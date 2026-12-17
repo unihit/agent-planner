@@ -1,5 +1,5 @@
 -- D-Day 카운트다운(planner_ddays) 테이블 마이그레이션
--- Muse Edge Function(planner-api) 및 웹/모바일 플래너가 동일한 D-Day 목록을 공유·실시간 동기화합니다.
+-- Agent Edge Function(planner-api) 및 웹/모바일 플래너가 동일한 D-Day 목록을 공유·실시간 동기화합니다.
 
 create table if not exists public.planner_ddays (
   id uuid primary key default gen_random_uuid(),

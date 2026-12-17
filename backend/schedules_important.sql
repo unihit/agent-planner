@@ -1,4 +1,4 @@
--- Muse Planner: schedules.important 컬럼 추가 (중요 일정 강조)
+-- Agent Planner: schedules.important 컬럼 추가 (중요 일정 강조)
 -- 기존 DB에 증분 적용 가능하며 여러 번 실행해도 안전합니다.
 
 alter table public.schedules

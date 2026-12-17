@@ -10,8 +10,15 @@
   }, true);
 
   const COLLAPSED_EARLY_HEIGHT = 30;
-  const APP_VERSION = "v1.8.3";
+  const APP_VERSION = "v1.9.0";
   const APP_CHANGELOG = [
+    {
+      version: "v1.9.0",
+      date: "2026-12-17",
+      items: [
+        "앱 이름과 화면 브랜드를 Agent Planner(Agent Elastic Planner)로 변경 (기존 저장 데이터·설정·클라우드 동기화는 그대로 유지)"
+      ]
+    },
     {
       version: "v1.8.3",
       date: "2026-12-10",
@@ -121,7 +128,7 @@
       version: "v1.2.0",
       date: "2026-12-03",
       items: [
-        "우측 위젯(핵심 Top 3·데일리 습관·뽀모도로 누적·퀵 스크래치패드) Supabase 실시간 동기화 및 Muse API(/v1/daily-state) 연동",
+        "우측 위젯(핵심 Top 3·데일리 습관·뽀모도로 누적·퀵 스크래치패드) Supabase 실시간 동기화 및 Agent API(/v1/daily-state) 연동",
         "실행 중 뽀모도로 타이머 새로고침 자동 복원 지원",
         "메인 타임라인 건너뛰기(↷)·내일로 미루기(+1일)·복제 및 최근 7일 미완료 선택 이월 지원",
         "전역 검색·빠른 명령 팔레트(Ctrl+K / 🔍) 및 달력 팝오버 일정·D-Day 도트 표시",
@@ -1688,18 +1695,18 @@
     if (!el.memoSavedHint) return;
     const cloud = isSupabaseSignedIn();
     el.memoSavedHint.title = cloud
-      ? "로그인 상태에서 퀵 스크래치패드·핵심 Top 3·습관·뽀모도로 기록이 Muse API(/v1/daily-state)와 실시간 동기화됩니다."
-      : "로컬 모드에서는 이 브라우저에 자동 저장됩니다. 로그인하면 Muse API(/v1/daily-state)와 실시간 동기화됩니다.";
+      ? "로그인 상태에서 퀵 스크래치패드·핵심 Top 3·습관·뽀모도로 기록이 Agent API(/v1/daily-state)와 실시간 동기화됩니다."
+      : "로컬 모드에서는 이 브라우저에 자동 저장됩니다. 로그인하면 Agent API(/v1/daily-state)와 실시간 동기화됩니다.";
 
     if (cloud) {
       if (status === "saving") {
         el.memoSavedHint.textContent = "동기화 중...";
       } else if (status === "saved") {
-        el.memoSavedHint.textContent = `Muse 동기화 (${timeLabel || minToTimeStr(getNowKstMinutes())})`;
+        el.memoSavedHint.textContent = `Agent 동기화 (${timeLabel || minToTimeStr(getNowKstMinutes())})`;
       } else if (status === "error") {
         el.memoSavedHint.textContent = "임시 저장 (동기화 재시도)";
       } else {
-        el.memoSavedHint.textContent = "Muse 동기화";
+        el.memoSavedHint.textContent = "Agent 동기화";
       }
       return;
     }
@@ -4758,7 +4765,7 @@
       const typeBadge =
         ev.type === "task" ? `<span class="badge-type">할 일</span>` : "";
       const srcBadge =
-        ev.source === "muse" ? `<span class="badge-src is-muse">Muse</span>` : "";
+        ev.source === "muse" ? `<span class="badge-src is-muse">Agent</span>` : "";
       const routineBadge =
         ev.template_id ? `<span class="badge-routine" title="반복 루틴에서 자동 생성됨">🔁</span>` : "";
       const notifyBadge = getNotifyBadgeHtml(ev);

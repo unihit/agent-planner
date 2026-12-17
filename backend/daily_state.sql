@@ -1,6 +1,6 @@
 -- 일간 위젯 상태(planner_daily_state) 테이블 마이그레이션
 -- 오늘의 핵심 Top 3(MIT), 데일리 미니 습관 횟수, 뽀모도로 누적, 퀵 스크래치패드 메모를
--- Muse Edge Function(planner-api) 및 웹/모바일 플래너 간에 실시간 동기화합니다.
+-- Agent Edge Function(planner-api) 및 웹/모바일 플래너 간에 실시간 동기화합니다.
 
 create table if not exists public.planner_daily_state (
   date date primary key,

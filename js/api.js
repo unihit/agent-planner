@@ -1,5 +1,5 @@
 /**
- * Muse Elastic Planner - 일정 API & 로컬 스토리지 어댑터
+ * Agent Elastic Planner - 일정 API & 로컬 스토리지 어댑터
  *
  * - supabase : Supabase Auth + PostgREST (`schedules`, `routine_templates`) 실시간 연동
  * - local    : 오프라인/테스트용 브라우저 localStorage 저장

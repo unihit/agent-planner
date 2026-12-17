@@ -1,4 +1,4 @@
--- Muse Elastic Planner: Web Push 백그라운드 알림 스키마 및 자동 발송(pg_cron) 마이그레이션
+-- Agent Elastic Planner: Web Push 백그라운드 알림 스키마 및 자동 발송(pg_cron) 마이그레이션
 -- 기존 테이블을 변경하지 않는 순수 추가(additive) · 멱등(idempotent) 마이그레이션입니다.
 
 create extension if not exists pgcrypto;

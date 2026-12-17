@@ -108,7 +108,7 @@ self.addEventListener("push", (event) => {
       const title =
         typeof payload.title === "string" && payload.title.trim()
           ? payload.title.trim()
-          : "🔔 Muse Planner";
+          : "🔔 Agent Planner";
       const tag =
         typeof payload.tag === "string" && payload.tag
           ? payload.tag

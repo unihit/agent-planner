@@ -1,14 +1,14 @@
-# Muse Elastic Planner
+# Agent Elastic Planner
 
 한국 시간(`Asia/Seoul`, UTC+9) 기준으로 동작하는 **GitHub Pages용 정적 탄성 타임라인 플래너 PWA**입니다.
-별도 빌드 도구 없이 Vanilla JS/HTML/CSS로 동작하며, **Supabase Auth + Realtime** 및 독립 **Supabase Edge Function(`planner-api`)**과 연동해 웹·모바일·Muse 에이전트가 일정을 실시간 동기화합니다.
+별도 빌드 도구 없이 Vanilla JS/HTML/CSS로 동작하며, **Supabase Auth + Realtime** 및 독립 **Supabase Edge Function(`planner-api`)**과 연동해 웹·모바일 클라이언트와 Agent가 일정을 실시간 동기화합니다.
 
 ---
 
 ## 1. 프로젝트 구조
 
 ```text
-muse-planner/
+agent-planner/
 ├── index.html                               # 3단 Single-Viewport 타임라인 웹앱 & PWA
 ├── stats.html                               # 월간 리포트 (달력 현황 · 주간 추이 · 미완료 정리)
 ├── manifest.webmanifest                     # PWA 매니페스트
@@ -31,7 +31,7 @@ muse-planner/
 │   └── push_notifications_v2.sql            # 2단계 개별 알림·데일리 브리핑·뽀모도로 푸시 마이그레이션
 ├── supabase/functions/
 │   ├── planner-api/
-│   │   └── index.ts                         # Muse 연동용 독립 Edge Function (`planner-api`)
+│   │   └── index.ts                         # Agent 연동용 독립 Edge Function (`planner-api`)
 │   └── push-dispatcher/
 │       ├── index.ts                         # Web Push 발송 및 일일 루틴 자동 실체화 Edge Function
 │       └── webpush.ts                       # RFC 8291(aes128gcm) · VAPID(ES256) WebCrypto 암호화 모듈
@@ -61,7 +61,7 @@ muse-planner/
 
 ---
 
-## 4. `planner-api` Edge Function 연동 규격 (Muse용)
+## 4. `planner-api` Edge Function 연동 규격 (Agent용)
 
 `supabase/functions/planner-api/index.ts`는 `Authorization: Bearer <AGENT_API_KEY>` 인증을 사용하며 아래 엔드포인트를 제공합니다.
 

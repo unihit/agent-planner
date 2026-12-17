@@ -1,4 +1,4 @@
--- Muse Elastic Planner: Web Push 2단계 (개별 일정/루틴 알림, 데일리 브리핑, 뽀모도로 백그라운드 푸시)
+-- Agent Elastic Planner: Web Push 2단계 (개별 일정/루틴 알림, 데일리 브리핑, 뽀모도로 백그라운드 푸시)
 -- 순수 증분(additive) · 멱등(idempotent) 마이그레이션입니다.
 
 -- 1. 일정(schedules) 및 반복 루틴(routine_templates)별 개별 알림 시점

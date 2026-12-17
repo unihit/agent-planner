@@ -1,6 +1,6 @@
 {
-  "name": "Muse Elastic Planner",
-  "short_name": "Muse Planner",
+  "name": "Agent Elastic Planner",
+  "short_name": "Agent Planner",
   "description": "일간 탄성 타임라인 플래너",
   "start_url": "./",
   "scope": "./",

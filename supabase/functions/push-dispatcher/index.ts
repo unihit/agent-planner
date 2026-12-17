@@ -1,4 +1,4 @@
-// Muse Elastic Planner Web Push Dispatcher Edge Function
+// Agent Elastic Planner Web Push Dispatcher Edge Function
 // Handles:
 //   GET  /                               -> public VAPID config check
 //   POST { action: "config" }            -> public VAPID config check
@@ -285,7 +285,7 @@ function getActionSigningSecret(): string {
 async function getVapidConfig(): Promise<VapidConfig> {
   const publicKey = readPublicVapidKey()
   const privateKeyRaw = (Deno.env.get('VAPID_PRIVATE_KEY') ?? '').trim()
-  const subject = (Deno.env.get('VAPID_SUBJECT') ?? '').trim() || 'mailto:planner@muse-planner.app'
+  const subject = (Deno.env.get('VAPID_SUBJECT') ?? '').trim() || 'mailto:planner@agent-planner.app'
 
   if (!publicKey || !privateKeyRaw) {
     throw new ApiError(
@@ -819,7 +819,7 @@ async function handleTestPush(req: Request, body: Record<string, unknown>) {
   const res = await deliverToSubscriptions(
     list,
     {
-      title: '🔔 Muse Planner 푸시 연결 완료',
+      title: '🔔 Agent Planner 푸시 연결 완료',
       body: `백그라운드 푸시 테스트가 도착했습니다 (${nowHHMM} KST)`,
       tag: `muse-push-test-${Date.now()}`,
       url: `./?date=${encodeURIComponent(getKstDateString())}`,

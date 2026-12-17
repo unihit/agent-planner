@@ -1,4 +1,4 @@
-// Muse Elastic Planner 전용 Edge Function: planner-api
+// Agent Elastic Planner 전용 Edge Function: planner-api
 // (가계부 통합 agent-api와 분리되어 독립 배포됩니다)
 //
 // 필요한 Secrets (기존 Supabase 프로젝트와 공유):
@@ -935,7 +935,7 @@ async function handle(req: Request): Promise<Response> {
   if (path === '/v1/health' || path === '/health') {
     return jsonResponse({
       ok: true,
-      service: 'muse-planner-api',
+      service: 'agent-planner-api',
       version: '1.0',
       time: new Date().toISOString(),
     })

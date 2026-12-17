@@ -1,4 +1,4 @@
--- Muse Elastic Planner: 버그 수정 및 성능 최적화 (v1.7.2)
+-- Agent Elastic Planner: 버그 수정 및 성능 최적화 (v1.7.2)
 -- 순수 증분(additive) · 멱등(idempotent) 마이그레이션입니다.
 
 -- 1. apply_routines_for_date() 수정:
