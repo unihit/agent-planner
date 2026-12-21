@@ -10,8 +10,15 @@
   }, true);
 
   const COLLAPSED_EARLY_HEIGHT = 30;
-  const APP_VERSION = "v1.9.0";
+  const APP_VERSION = "v1.9.1";
   const APP_CHANGELOG = [
+    {
+      version: "v1.9.1",
+      date: "2026-12-21",
+      items: [
+        "브라우저 탭·북마크·Paseo 프로젝트 목록에 표시되는 앱 아이콘을 시계 모양 파비콘(favicon.svg)으로 통일"
+      ]
+    },
     {
       version: "v1.9.0",
       date: "2026-12-17",
