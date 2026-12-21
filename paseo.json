@@ -1,0 +1,16 @@
+{
+  "metadataGeneration": {
+    "branchName": {
+      "instructions": "Use a short kebab-case branch name with a prefix from AGENTS.md: feat/, fix/, security/, chore/, or refactor/ (for example feat/dynamic-island-multi-plan)."
+    }
+  },
+  "scripts": {
+    "serve": {
+      "type": "service",
+      "command": "node scripts/serve.mjs"
+    },
+    "check": {
+      "command": "node scripts/check.mjs"
+    }
+  }
+}

@@ -7,8 +7,10 @@
 ## 1. 저장소 구조 및 Git 브랜치 · 배포 워크플로우
 
 ### 저장소 구조
-`<프로젝트-루트>/agent-planner/` 단일 로컬 저장소에서 작업하며, 별도의 Git worktree는 사용하지 않습니다.
+`<프로젝트-루트>/agent-planner/`가 기준 체크아웃이며, 병렬 작업이 필요하면 **Paseo 워크트리 워크스페이스**(`paseo.json` 설정)를 사용할 수 있습니다.
 
+- **워크트리 작업 규칙**: Paseo가 만든 워크트리에서는 해당 워크스페이스의 작업 브랜치에서 작업하고, 검증 후 `origin/main` 기준으로 머지·푸시하는 기본 흐름은 동일합니다.
+- **워크트리 스크립트(`paseo.json`)**: `paseo script start serve`로 로컬 정적 서버(`scripts/serve.mjs`, Paseo가 할당한 `PASEO_PORT`에 바인딩)를 띄우고, `paseo script start check`(=`node scripts/check.mjs`)로 주요 JS 파일 문법 검사를 한 번에 실행합니다.
 - **`main` 브랜치는 항상 배포 가능한 기준 상태로 유지**: 기능 개발이나 코드 수정은 `main` 브랜치에 직접 커밋하지 않고, 작업 브랜치를 분화해 진행합니다.
 
 ### 기본 작업 흐름 (새 브랜치 → 로컬 검증 → 머지 → 푸시)
